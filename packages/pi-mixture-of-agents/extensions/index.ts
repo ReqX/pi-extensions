@@ -11,9 +11,9 @@
  * and calls the aggregator (the acting model) with the full tool schema.
  */
 import type { ExtensionAPI, ExtensionContext, ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
-import { getSettingsListTheme } from "@earendil-works/pi-coding-agent";
-import { Container, SettingsList, Text, type SettingItem, getKeybindings, truncateToWidth } from "@earendil-works/pi-tui";
-import type { Component } from "@earendil-works/pi-tui";
+import { getSettingsListTheme } from "./settings-list-theme";
+import { Container, SettingsList, Text, type SettingItem, getKeybindings, truncateToWidth } from "omp-pi-tui-compat";
+import type { Component } from "omp-pi-tui-compat";
 import { dialogBlocked } from "@estebanforge/pi-tui-dialogs";
 import { TurnCache } from "../lib/dedup";
 import { loadConfig, resolvePreset, formatPresetList, upsertPreset, removePreset, renamePreset, saveConfig, normalizePreset, userConfigPath } from "../lib/config";
@@ -288,7 +288,7 @@ async function runMoaScreen(ctx: ExtensionCommandContext): Promise<void> {
 			const list = new SettingsList(
 				items,
 				Math.min(items.length + 2, 15),
-				getSettingsListTheme(),
+				getSettingsListTheme(theme),
 				(id, newValue) => {
 					if (id === "name") {
 						exit({ kind: "rename", name });
@@ -339,7 +339,7 @@ async function runMoaScreen(ctx: ExtensionCommandContext): Promise<void> {
 					submenu: (_cv, subDone) => buildDetail(name, subDone),
 				}));
 			}
-			const list = new SettingsList(items, Math.min(items.length + 2, 15), getSettingsListTheme(), () => {}, back);
+			const list = new SettingsList(items, Math.min(items.length + 2, 15), getSettingsListTheme(theme), () => {}, back);
 			return wrap("Presets", list);
 		};
 
@@ -363,7 +363,7 @@ async function runMoaScreen(ctx: ExtensionCommandContext): Promise<void> {
 		const top = new SettingsList(
 			topItems,
 			Math.min(topItems.length + 2, 15),
-			getSettingsListTheme(),
+			getSettingsListTheme(theme),
 			(id) => {
 				if (id === "new") exit({ kind: "new" });
 			},

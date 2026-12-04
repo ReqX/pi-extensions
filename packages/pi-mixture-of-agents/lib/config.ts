@@ -11,7 +11,7 @@
  */
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
-import { CONFIG_DIR_NAME } from "@earendil-works/pi-coding-agent";
+import { CONFIG_DIR_NAME, getAgentDir } from "@earendil-works/pi-coding-agent";
 import {
 	type MoaConfig,
 	type NormalizedConfig,
@@ -213,9 +213,12 @@ async function readJson(file: string): Promise<MoaConfig | null> {
  * @param home    user home dir (defaults to os.homedir()).
  * @param cwd     project dir (defaults to process.cwd()).
  */
-/** Absolute path to the user-scoped moa.json (~/.pi/agent/moa.json). */
+/** Absolute path to the user-scoped moa.json (the host's agent dir: ~/.pi/agent on Pi, ~/.omp/agent on omp). */
 export function userConfigPath(home?: string): string {
-	return path.join(home ?? findHome(), ".pi", "agent", "moa.json");
+	// omp >= 19.4 compat (ReqX fork): resolve through the agent directory the host reports.
+	// The previous hard-coded ".pi" sent omp users' presets to a directory omp never reads.
+	if (home) return path.join(home, CONFIG_DIR_NAME, "agent", "moa.json");
+	return path.join(getAgentDir(), "moa.json");
 }
 
 export async function loadConfig(home?: string, cwd?: string): Promise<NormalizedConfig> {
