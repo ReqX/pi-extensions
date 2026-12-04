@@ -16,13 +16,14 @@
     "pub": "node scripts/publish-pkg.mjs",
     "release:patch": "node scripts/release.mjs patch",
     "release:minor": "node scripts/release.mjs minor",
-    "release:major": "node scripts/release.mjs major"
+    "release:major": "node scripts/release.mjs major",
+    "postinstall": "node scripts/omp-compat/prepare.mjs"
   },
   "devDependencies": {
     "@colbymchenry/codegraph": "^1.0.1",
     "@earendil-works/pi-ai": "^1.6.0",
     "@earendil-works/pi-coding-agent": "^1.6.0",
-    "@earendil-works/pi-tui": "^1.6.0",
+    "@earendil-works/pi-tui": "^1.8.0",
     "@rolldown/binding-wasm32-wasi": "^1.2.4",
     "@types/node": "^22.0.0",
     "tsx": "^4.19.0",

@@ -7,8 +7,8 @@
 // agy's to manage.
 
 import type { ExtensionUIContext } from "@earendil-works/pi-coding-agent";
-import { DynamicBorder } from "@earendil-works/pi-coding-agent";
-import { Container, type SelectItem, SelectList, Spacer, Text } from "@earendil-works/pi-tui";
+import { DynamicBorder } from "./dynamic-border.js";
+import { Container, type SelectItem, SelectList, Spacer, Text } from "omp-pi-tui-compat";
 import { dialogBlocked } from "@estebanforge/pi-tui-dialogs";
 import type { AgyArtifact } from "./artifacts.js";
 

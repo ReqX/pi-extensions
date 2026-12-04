@@ -2,7 +2,7 @@
 // options, esc cancels. SelectList inside the shared frame. Pattern extracted
 // from pi-antigravity-bridge's first-run engine picker.
 import type { Theme } from "@earendil-works/pi-coding-agent";
-import { wrapTextWithAnsi, type SelectItem, SelectList } from "@earendil-works/pi-tui";
+import { wrapTextWithAnsi, type SelectItem, SelectList } from "omp-pi-tui-compat";
 import { DIALOG_OPTIONS, dialogBlocked, dialogHeight, dialogText, frameDialog, type DialogHost } from "./frame.js";
 import type { DialogContext } from "./menu.js";
 

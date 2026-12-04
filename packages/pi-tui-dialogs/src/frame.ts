@@ -4,7 +4,7 @@ import {
 	stripTerminalSequences,
 	truncateToWidth,
 	visibleWidth,
-} from "@earendil-works/pi-tui";
+} from "omp-pi-tui-compat";
 
 /** Minimal host a dialog needs: re-render requests plus terminal rows. */
 export interface DialogHost {

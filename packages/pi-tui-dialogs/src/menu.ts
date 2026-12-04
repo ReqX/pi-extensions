@@ -4,7 +4,7 @@
 // help panel). Subagent-manager portions MIT, Copyright (c) 2026 pi-subagent
 // contributors.
 import type { Theme } from "@earendil-works/pi-coding-agent";
-import { getKeybindings, matchesKey, Key, truncateToWidth, visibleWidth, wrapTextWithAnsi, type SettingItem } from "@earendil-works/pi-tui";
+import { getKeybindings, matchesKey, Key, truncateToWidth, visibleWidth, wrapTextWithAnsi, type SettingItem } from "omp-pi-tui-compat";
 import { DIALOG_OPTIONS, dialogBlocked, dialogHeight, dialogText, frameDialog, type DialogHost } from "./frame.js";
 
 /** A menu row is a pi-tui SettingItem; `onEdit` additionally opens a custom

@@ -17,7 +17,12 @@
 
 import { execFileSync } from "node:child_process";
 import path from "node:path";
-import { generateDiffString } from "@earendil-works/pi-coding-agent";
+// omp >= 19 compat (ReqX fork): omp's bundled pi dropped generateDiffString.
+// Local stand-in with the same call shape ({ diff }). Display-only feature.
+import { diffLines } from "./diff-shim-lines.js";
+const generateDiffString = (oldContent: string, newContent: string) => ({
+	diff: diffLines(oldContent, newContent),
+});
 
 /** Maximum diff lines emitted for one edit before truncation. */
 export const DEFAULT_MAX_DIFF_LINES = 100;

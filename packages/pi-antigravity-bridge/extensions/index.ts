@@ -27,7 +27,7 @@ import {
 	createEditToolDefinition,
 	createWriteToolDefinition,
 } from "@earendil-works/pi-coding-agent";
-import { Text } from "@earendil-works/pi-tui";
+import { Text } from "omp-pi-tui-compat";
 import { DIALOG_OPTIONS, DialogMenu, dialogBlocked, type DialogRow } from "@estebanforge/pi-tui-dialogs";
 import {
 	entriesFromRaw,
@@ -450,7 +450,9 @@ export default async function (pi: ExtensionAPI): Promise<void> {
 	// titles and optional diffs. Unlike a synthetic Pi toolCall this does not
 	// re-execute edits, park the turn, or add tool results to model context.
 	if (engine === "acp") {
-		pi.registerEntryRenderer<NativeDisplayEvent>("agy-native-event", (entry, { expanded }, theme) => {
+		// omp >= 19 compat (ReqX fork): guard a renderer API omp does not provide.
+	const registerEntryRenderer = (pi as any).registerEntryRenderer?.bind(pi) as ((n: string, r: unknown) => void) | undefined;
+	if (registerEntryRenderer) pi.registerEntryRenderer<NativeDisplayEvent>("agy-native-event", (entry, { expanded }, theme) => {
 			const event = entry.data;
 			// Collapsed detail: most-specific signal wins (path, command, agy's own
 			// display text). The name is NOT a fallback here - it rendered "ls ls"
@@ -473,7 +475,7 @@ export default async function (pi: ExtensionAPI): Promise<void> {
 		});
 		// Collapsed poll runs: one ♊︎-marked counted line per consecutive poll
 		// burst instead of one entry per poll.
-		pi.registerEntryRenderer<PollRunData>("agy-poll-run", (entry, { expanded }, theme) => {
+		if (registerEntryRenderer) pi.registerEntryRenderer<PollRunData>("agy-poll-run", (entry, { expanded }, theme) => {
 			const run = entry.data;
 			const count = run?.count ?? 0;
 			const label = `Poll ${run?.target ?? "bridge call"} (x${count}${run?.state === "failed" ? ", failed" : ""})`;

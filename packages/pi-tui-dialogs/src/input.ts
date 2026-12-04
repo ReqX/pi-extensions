@@ -3,7 +3,7 @@
 // ctx-level dialogInput wrapper. Pattern adapted from pi-subagent-manager
 // (MIT, Copyright (c) 2026 pi-subagent contributors).
 import type { Theme } from "@earendil-works/pi-coding-agent";
-import { Input, wrapTextWithAnsi } from "@earendil-works/pi-tui";
+import { Input, wrapTextWithAnsi } from "omp-pi-tui-compat";
 import { DIALOG_OPTIONS, dialogBlocked, dialogHeight, dialogText, frameDialog, type DialogHost } from "./frame.js";
 import type { DialogContext } from "./menu.js";
 
